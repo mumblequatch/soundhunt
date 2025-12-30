@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin's Sound Treasure Hunt</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #000000;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 0.5em;
+            font-weight: normal;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #444;
+            margin-bottom: 2em;
+            font-style: italic;
+        }
+        
+        .puzzle {
+            border: 1px solid #ccc;
+            padding: 24px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .puzzle.active {
+            display: block;
+        }
+        
+        .puzzle.solved {
+            display: block;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        
+        .puzzle-number {
+            font-size: 0.9em;
+            margin-bottom: 16px;
+            color: #666;
+        }
+        
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .audio-btn {
+            background: #000;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #fff;
+            font-family: inherit;
+            flex: 1;
+        }
+        
+        .audio-btn:hover {
+            background: #333;
+        }
+        
+        .show-riddle-btn {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 12px 24px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #000;
+            font-family: inherit;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .show-riddle-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .show-riddle-btn.hidden {
+            display: none;
+        }
+        
+        .riddle {
+            display: none;
+            font-style: italic;
+            line-height: 1.9;
+            margin: 24px 0;
+            padding: 20px;
+            border-left: 2px solid #000;
+            background: #f9f9f9;
+        }
+        
+        .riddle.visible {
+            display: block;
+        }
+        
+        .answer-section {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .reveal-btn {
+            background: #fff;
+            border: 1px solid #000;
+            padding: 12px 24px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #000;
+            font-family: inherit;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .reveal-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .answer {
+            display: none;
+            padding: 16px;
+            background: #f0f0f0;
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .answer.visible {
+            display: block;
+        }
+        
+        .next-btn {
+            display: none;
+            background: #000;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #fff;
+            font-family: inherit;
+            width: 100%;
+        }
+        
+        .next-btn.visible {
+            display: block;
+        }
+        
+        .next-btn:hover {
+            background: #333;
+        }
+        
+        .victory {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            border: 2px solid #000;
+        }
+        
+        .victory.visible {
+            display: block;
+        }
+        
+        .victory h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        
+        .victory p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            font-style: italic;
+        }
+        
+        .progress {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sound Treasure Hunt</h1>
+        <p class="subtitle">Listen closely. Solve the riddle. Unlock the next mystery.</p>
+        
+        <div class="progress">
+            <span id="solved-count">0</span> of <span id="total-count">13</span> solved
+        </div>
+
+        <!-- Puzzle 1: BLENDER -->
+        <div class="puzzle active" data-puzzle="1" data-answer="Blender">
+            <div class="puzzle-number">Mystery #1</div>
+            <audio id="audio1" src="BLENDER.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(1)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(1)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(1)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle1" onclick="showRiddle(1)">Show Riddle</button>
+            <div class="riddle" id="riddle1">
+                I am the whirlpool Charybdis in miniature,<br>
+                A vortex spinning, wild and sure.<br>
+                Fruits and ice meet here their doom—<br>
+                I devour all within my room.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section1">
+                <button class="reveal-btn" onclick="revealAnswer(1)">Reveal Answer</button>
+                <div class="answer" id="answer1"></div>
+                <button class="next-btn" id="next1" onclick="nextPuzzle(1)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 2: TOASTER -->
+        <div class="puzzle" data-puzzle="2" data-answer="Toaster">
+            <div class="puzzle-number">Mystery #2</div>
+            <audio id="audio2" src="TOASTER.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(2)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(2)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(2)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle2" onclick="showRiddle(2)">Show Riddle</button>
+            <div class="riddle" id="riddle2">
+                I am a dragon with slots, not scales,<br>
+                Who breathes on bread till it never fails<br>
+                To turn from soft and pale to brown.<br>
+                Feed me slices—I'll send them down,<br>
+                Then up again when my fire's done.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section2">
+                <button class="reveal-btn" onclick="revealAnswer(2)">Reveal Answer</button>
+                <div class="answer" id="answer2"></div>
+                <button class="next-btn" id="next2" onclick="nextPuzzle(2)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 3: SPOON -->
+        <div class="puzzle" data-puzzle="3" data-answer="Spoon">
+            <div class="puzzle-number">Mystery #3</div>
+            <audio id="audio3" src="SPOON.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(3)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(3)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(3)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle3" onclick="showRiddle(3)">Show Riddle</button>
+            <div class="riddle" id="riddle3">
+                I'm a tiny shield with a long, thin sword,<br>
+                But I fight no battles—I guard your hoard<br>
+                Of soup and cereal, ice cream too.<br>
+                I dive in deep and deliver to you.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section3">
+                <button class="reveal-btn" onclick="revealAnswer(3)">Reveal Answer</button>
+                <div class="answer" id="answer3"></div>
+                <button class="next-btn" id="next3" onclick="nextPuzzle(3)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 4: UHQ (Hall of Justice) -->
+        <div class="puzzle" data-puzzle="4" data-answer="Hall of Justice (UHQ)">
+            <div class="puzzle-number">Mystery #4</div>
+            <audio id="audio4" src="UHQ_.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(4)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(4)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(4)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle4" onclick="showRiddle(4)">Show Riddle</button>
+            <div class="riddle" id="riddle4">
+                Where do heroes gather when evil draws near?<br>
+                A hall of the mighty, a place without fear.<br>
+                Not Olympus, not Asgard—but justice's home,<br>
+                Where the Super Friends answer the call on the bat phone.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section4">
+                <button class="reveal-btn" onclick="revealAnswer(4)">Reveal Answer</button>
+                <div class="answer" id="answer4"></div>
+                <button class="next-btn" id="next4" onclick="nextPuzzle(4)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 5: BAT ROBOT -->
+        <div class="puzzle" data-puzzle="5" data-answer="Bat Robot">
+            <div class="puzzle-number">Mystery #5</div>
+            <audio id="audio5" src="BAT_ROBOT.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(5)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(5)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(5)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle5" onclick="showRiddle(5)">Show Riddle</button>
+            <div class="riddle" id="riddle5">
+                The Dark Knight grows taller when danger is great,<br>
+                Climbing inside me to battle his fate.<br>
+                I'm armor and muscle of metal and wire—<br>
+                A giant bat-shadow, dark and dire.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section5">
+                <button class="reveal-btn" onclick="revealAnswer(5)">Reveal Answer</button>
+                <div class="answer" id="answer5"></div>
+                <button class="next-btn" id="next5" onclick="nextPuzzle(5)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 6: SUPERMAN ROBOT -->
+        <div class="puzzle" data-puzzle="6" data-answer="Superman Robot">
+            <div class="puzzle-number">Mystery #6</div>
+            <audio id="audio6" src="SUPERMAN_ROBOT.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(6)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(6)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(6)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle6" onclick="showRiddle(6)">Show Riddle</button>
+            <div class="riddle" id="riddle6">
+                Even the Man of Steel sometimes needs more,<br>
+                A titan of metal to settle the score.<br>
+                I wear his symbol, I tower up high—<br>
+                When Krypton's son drives me, no foe can fly.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section6">
+                <button class="reveal-btn" onclick="revealAnswer(6)">Reveal Answer</button>
+                <div class="answer" id="answer6"></div>
+                <button class="next-btn" id="next6" onclick="nextPuzzle(6)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 7: LIGHTSWITCH -->
+        <div class="puzzle" data-puzzle="7" data-answer="Light Switch">
+            <div class="puzzle-number">Mystery #7</div>
+            <audio id="audio7" src="LIGHTSWITCH.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(7)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(7)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(7)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle7" onclick="showRiddle(7)">Show Riddle</button>
+            <div class="riddle" id="riddle7">
+                I'm not a lever—I'm more like an eye,<br>
+                A single round button you push, not pry.<br>
+                Press me once and the darkness will flee,<br>
+                Press me again and the night is set free.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section7">
+                <button class="reveal-btn" onclick="revealAnswer(7)">Reveal Answer</button>
+                <div class="answer" id="answer7"></div>
+                <button class="next-btn" id="next7" onclick="nextPuzzle(7)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 8: HANDVAC -->
+        <div class="puzzle" data-puzzle="8" data-answer="Hand Vacuum">
+            <div class="puzzle-number">Mystery #8</div>
+            <audio id="audio8" src="HANDVAC.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(8)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(8)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(8)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle8" onclick="showRiddle(8)">Show Riddle</button>
+            <div class="riddle" id="riddle8">
+                I'm a tiny beast with a hungry mouth,<br>
+                Roaming the crumbs from north to south.<br>
+                No cord to leash me, I roam free—<br>
+                A pocket monster of cleanliness.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section8">
+                <button class="reveal-btn" onclick="revealAnswer(8)">Reveal Answer</button>
+                <div class="answer" id="answer8"></div>
+                <button class="next-btn" id="next8" onclick="nextPuzzle(8)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 9: WATER BOTTLE -->
+        <div class="puzzle" data-puzzle="9" data-answer="Water Bottle">
+            <div class="puzzle-number">Mystery #9</div>
+            <audio id="audio9" src="WATER_BOTTLE.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(9)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(9)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(9)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle9" onclick="showRiddle(9)">Show Riddle</button>
+            <div class="riddle" id="riddle9">
+                I'm a portable well, a traveler's flask,<br>
+                Holding the potion you'll always ask<br>
+                For when adventure makes you dry.<br>
+                Unscrew my cap—I satisfy.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section9">
+                <button class="reveal-btn" onclick="revealAnswer(9)">Reveal Answer</button>
+                <div class="answer" id="answer9"></div>
+                <button class="next-btn" id="next9" onclick="nextPuzzle(9)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 10: SPLITS (Pretzels) -->
+        <div class="puzzle" data-puzzle="10" data-answer="Splits (Pretzels)">
+            <div class="puzzle-number">Mystery #10</div>
+            <audio id="audio10" src="SPLITS.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(10)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(10)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(10)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle10" onclick="showRiddle(10)">Show Riddle</button>
+            <div class="riddle" id="riddle10">
+                I'm twisted in knots but I'm not a rope,<br>
+                Reach in the bag and you'll find your hope.<br>
+                Salty and crunchy, I shatter and crack—<br>
+                A twisted treat from a crinkly sack.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section10">
+                <button class="reveal-btn" onclick="revealAnswer(10)">Reveal Answer</button>
+                <div class="answer" id="answer10"></div>
+                <button class="next-btn" id="next10" onclick="nextPuzzle(10)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 11: BATHTUB FAUCET -->
+        <div class="puzzle" data-puzzle="11" data-answer="Bathtub Faucet">
+            <div class="puzzle-number">Mystery #11</div>
+            <audio id="audio11" src="BATHTUB.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(11)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(11)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(11)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle11" onclick="showRiddle(11)">Show Riddle</button>
+            <div class="riddle" id="riddle11">
+                I am a silver serpent's mouth,<br>
+                Pouring warm rivers north and south.<br>
+                Twist my knobs and watch me pour—<br>
+                I fill the tub you're waiting for.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section11">
+                <button class="reveal-btn" onclick="revealAnswer(11)">Reveal Answer</button>
+                <div class="answer" id="answer11"></div>
+                <button class="next-btn" id="next11" onclick="nextPuzzle(11)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 12: FRONT DOOR -->
+        <div class="puzzle" data-puzzle="12" data-answer="Front Door">
+            <div class="puzzle-number">Mystery #12</div>
+            <audio id="audio12" src="FRONT_DOOR.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(12)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(12)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(12)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle12" onclick="showRiddle(12)">Show Riddle</button>
+            <div class="riddle" id="riddle12">
+                I am the gate between your world and the rest,<br>
+                The first thing that greets every welcomed guest.<br>
+                I swing and I slam, I creak and I knock—<br>
+                Guardian of home, sealed with a lock.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section12">
+                <button class="reveal-btn" onclick="revealAnswer(12)">Reveal Answer</button>
+                <div class="answer" id="answer12"></div>
+                <button class="next-btn" id="next12" onclick="nextPuzzle(12)">Next Puzzle →</button>
+            </div>
+        </div>
+
+        <!-- Puzzle 13: TOOTHBRUSH -->
+        <div class="puzzle" data-puzzle="13" data-answer="Toothbrush">
+            <div class="puzzle-number">Mystery #13</div>
+            <audio id="audio13" src="TOOTHBRUSH.mp3" preload="auto"></audio>
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playSound(13)">▶ Play</button>
+                <button class="audio-btn" onclick="pauseSound(13)">❚❚ Pause</button>
+                <button class="audio-btn" onclick="restartSound(13)">↺ Restart</button>
+            </div>
+            <button class="show-riddle-btn" id="show-riddle13" onclick="showRiddle(13)">Show Riddle</button>
+            <div class="riddle" id="riddle13">
+                I'm a tiny warrior with bristles for blades,<br>
+                Battling the plaque in nightly raids.<br>
+                Twice a day I march in your grip—<br>
+                Scrubbing the fortress behind your lip.<br>
+                <strong>What am I?</strong>
+            </div>
+            <div class="answer-section" id="answer-section13">
+                <button class="reveal-btn" onclick="revealAnswer(13)">Reveal Answer</button>
+                <div class="answer" id="answer13"></div>
+                <button class="next-btn" id="next13" onclick="nextPuzzle(13)">Finish! →</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div class="victory" id="victory">
+            <h2>Victory!</h2>
+            <p>Your ears are sharp, your mind is keen,<br>
+            The best sound detective the world has seen.<br>
+            From blender's roar to faucet's pour—<br>
+            You heard each sound and named them all, and more.</p>
+        </div>
+    </div>
+
+    <script>
+        let solvedCount = 0;
+        const totalPuzzles = 13;
+        
+        function playSound(num) {
+            const audio = document.getElementById('audio' + num);
+            audio.play();
+        }
+        
+        function pauseSound(num) {
+            const audio = document.getElementById('audio' + num);
+            audio.pause();
+        }
+        
+        function restartSound(num) {
+            const audio = document.getElementById('audio' + num);
+            audio.currentTime = 0;
+            audio.play();
+        }
+        
+        function showRiddle(num) {
+            document.getElementById('riddle' + num).classList.add('visible');
+            document.getElementById('answer-section' + num).classList.add('visible');
+            document.getElementById('show-riddle' + num).classList.add('hidden');
+        }
+        
+        function revealAnswer(num) {
+            const puzzle = document.querySelector(`[data-puzzle="${num}"]`);
+            const answer = puzzle.dataset.answer;
+            const answerDiv = document.getElementById('answer' + num);
+            const nextBtn = document.getElementById('next' + num);
+            
+            answerDiv.textContent = answer;
+            answerDiv.classList.add('visible');
+            nextBtn.classList.add('visible');
+        }
+        
+        function nextPuzzle(num) {
+            const puzzle = document.querySelector(`[data-puzzle="${num}"]`);
+            
+            puzzle.classList.add('solved');
+            puzzle.classList.remove('active');
+            solvedCount++;
+            document.getElementById('solved-count').textContent = solvedCount;
+            
+            if (solvedCount < totalPuzzles) {
+                const nextPuzzle = document.querySelector(`[data-puzzle="${num + 1}"]`);
+                if (nextPuzzle) {
+                    nextPuzzle.classList.add('active');
+                    nextPuzzle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else {
+                document.getElementById('victory').classList.add('visible');
+                document.getElementById('victory').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</body>
+</html>
